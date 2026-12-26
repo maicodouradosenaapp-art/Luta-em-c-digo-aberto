@@ -1,0 +1,19 @@
+{
+  "titulo": "Exemplo — herói contra robô",
+  "duracaoSegundos": 30,
+  "formato": "9:16",
+  "estilo": "épico",
+  "cenarioInicial": "cidade destruída",
+  "mudancaDeCenario": { "para": "vulcão", "quandoSegundos": 18, "como": "golpe joga o robô pela parede" },
+  "lutadores": [
+    { "nome": "Herói", "cor": "#111111", "marca": "faixa azul", "poderes": ["rajada-energia"], "fatality": "soco de energia que racha a tela" },
+    { "nome": "Robô Gigante", "cor": "#555555", "marca": "olho vermelho", "poderes": ["laser"], "fatality": null }
+  ],
+  "trechos": [
+    { "de": 0, "ate": 5, "camera": "plano-aberto", "acoes": { "Herói": "correr", "Robô Gigante": "parado" } },
+    { "de": 5, "ate": 12, "camera": "travelling", "acoes": { "Herói": "soco", "Robô Gigante": "bloqueio" } },
+    { "de": 12, "ate": 18, "camera": "zoom-impacto", "acoes": { "Herói": "carregar-poder", "Robô Gigante": "queda" } },
+    { "de": 18, "ate": 25, "camera": "angulo-heroi", "acoes": { "Herói": "voar", "Robô Gigante": "levantar" } },
+    { "de": 25, "ate": 30, "camera": "slow-motion", "acoes": { "Herói": "fatality", "Robô Gigante": "queda" } }
+  ]
+}
