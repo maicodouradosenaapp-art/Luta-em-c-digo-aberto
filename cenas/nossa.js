@@ -2,7 +2,11 @@
 // Comando de exemplo: "luta de 15s, cenário troca no meio, termina com fatality"
 import { createScene } from '../engine/scene.js';
 import { flight } from '../engine/moves.js';
-import { drawGround, scribble, cube, protractor, setSquare, DEFAULT_PAGE } from '../engine/kit.js';
+import { drawGround, scribble, cube, protractor, setSquare, makeBrickWall, DEFAULT_PAGE } from '../engine/kit.js';
+
+const wall = makeBrickWall({ x0: 1340, x1: 1700, rows: 9, row: 46, bw: 108, seed: 77 });
+wall.smash(4.9, 1380, -170, 150, { dir: 1 });
+wall.crack(4.9, 1380, -170, [[0.6, -1], [1, -0.2], [0.4, 0.8]]);
 
 const S = createScene({ id: 'nossa', title: 'Luta em Código Aberto — cena 1', duration: 9, score: 'duel' });
 
@@ -100,6 +104,7 @@ S.hit({ t: 3.8, x: 1130, h: 140, size: 1, weight: 0.8 });
 S.whoosh({ t: 4.75, x: 1070, size: 'l' });
 S.hit({ t: 4.9, x: 1160, h: 140, size: 1.3, weight: 1, impact: true, ring: true });
 S.land({ t: 5.5, x: 1290, weight: 0.8 });
+S.slowmo(4.75, 5.15, (st) => st.B.hip);
 S.whoosh({ t: 5.9, x: 1080, size: 'm' });
 S.hit({ t: 6.6, x: 1310, h: 110, size: 1.4, weight: 1, impact: true, shock: true });
 S.land({ t: 6.7, x: 1260, weight: 0.7 });
@@ -117,6 +122,8 @@ S.env({
   },
   stage(ctx, t, { vb, px }) {
     drawGround(ctx, DEFAULT_PAGE.x0 + 8, DEFAULT_PAGE.x1 - 8, vb, px);
+    wall.draw(ctx, t);
+    wall.drawDebris(ctx, t, true);
   },
   surface: () => 0,
 });
