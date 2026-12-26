@@ -2,7 +2,7 @@
 // Comando de exemplo: "luta de 15s, cenário troca no meio, termina com fatality"
 import { createScene } from '../engine/scene.js';
 import { flight } from '../engine/moves.js';
-import { drawGround, scribble, DEFAULT_PAGE } from '../engine/kit.js';
+import { drawGround, scribble, cube, protractor, setSquare, DEFAULT_PAGE } from '../engine/kit.js';
 
 const S = createScene({ id: 'nossa', title: 'Luta em Código Aberto — cena 1', duration: 15, score: 'duel' });
 
@@ -50,6 +50,31 @@ S.fighters({
   ],
 });
 
+
+S.weapon('regua', [
+  { t: 0, type: 'ruler', at: [760, 10], ang: 0 },
+  { t: 1.5, by: 'A', ang: 65 },
+  { t: 2.2, by: 'A', ang: 40 },
+  { t: 2.5, by: 'A', ang: 105, e: 'out' },
+  { t: 3.8, by: 'A', ang: 60 },
+  { t: 5.2, by: 'A', ang: 80 },
+  { t: 8.6, by: 'A', ang: 150, e: 'in' },
+  { t: 9.0, by: 'A', ang: -40, e: 'out' },
+  { t: 11.0, by: 'A', ang: 120 },
+  { t: 12.0, by: 'A', ang: -20, e: 'out' },
+  { t: 15, by: 'A', ang: 55 },
+]);
+S.weapon('lapis', [
+  { t: 0, type: 'pencil', at: [1180, 10], ang: 0 },
+  { t: 1.5, by: 'B', ang: -65 },
+  { t: 3.7, by: 'B', ang: -110, e: 'out' },
+  { t: 5.6, by: 'B', ang: -60 },
+  { t: 9.0, by: 'B', ang: -30 },
+  { t: 11.8, by: 'B', ang: -90 },
+  { t: 12.6, type: 'pencil', at: [1420, 10], ang: 12 },
+  { t: 15, type: 'pencil', at: [1420, 10], ang: 12 },
+]);
+
 S.camera([
   { t: 0, x: 940, y: -200, z: 1.25 },
   { t: 2.0, a: 1, y: -170, z: 2.7, e: 'io' },
@@ -80,6 +105,11 @@ S.env({
   far(ctx, t) {
     // troca de cenário no meio: o rabisco muda aos 7.5s
     scribble(ctx, t < 7.5 ? 'round 1' : 'FINAL', 900, -520, 72, -0.03);
+    scribble(ctx, 'x² + y² = r²', 620, -430, 44, 0.02);
+    scribble(ctx, 'sen²θ + cos²θ = 1', 1180, -440, 40, -0.02);
+    cube(ctx, 560, -330, 80, 7, 1.6);
+    protractor(ctx, 1330, -300, 120, 1.6, 5);
+    setSquare(ctx, [[430, 0], [610, 0], [430, -240]], [[478, -40], [545, -40], [478, -155]], 9, 1.6);
   },
   stage(ctx, t, { vb, px }) {
     drawGround(ctx, DEFAULT_PAGE.x0 + 8, DEFAULT_PAGE.x1 - 8, vb, px);
